@@ -50,6 +50,7 @@ function App() {
       <Header title={"Expense Tracker"} />
       <main className={styles.main}>
         <Dashboard expenses={expenses} />
+        <ExpensesChart expenses={expenses} />
         <FilterBar category={category} setCategory={setCategory} searchText={searchText} setSearchText={setSearchText} />
         {
           filteredExpenses.length === 0 && (searchText || category) ?
@@ -59,8 +60,6 @@ function App() {
             :
             <ExpenseList expenses={filteredExpenses} onSave={saveExpense} onEdit={editExpense} onDelete={deleteExpense} onCancel={cancelEdit} editingId={editingId} />
         }
-        <Dashboard expenses={expenses} />
-        <ExpensesChart expenses={expenses} />
         <ExpenseForm setExpenses={setExpenses}></ExpenseForm>
       </main>
     </div>

@@ -37,14 +37,14 @@ function ExpensesChart({ expenses }) {
   }, [expenses])
 
   if (expenses.length === 0) {
-    return <p>Nessuna spesa da visualizzare</p>
+    return <p></p>
   }
 
   return (
     <div style={{ maxWidth: 400, margin: '2rem auto' }}>
       <h3>Spese per categoria</h3>
 
-      {/* 👇 key forza il re-render */}
+      
       <Pie
         key={expenses.length}
         data={chartData}
